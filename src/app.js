@@ -4,6 +4,7 @@ const session = require("express-session");
 
 const authRoutes = require("./routes/auth");
 const studentRoutes = require("./routes/student");
+const facultyRoutes = require("./routes/faculty");
 const { requireRole } = require("./middleware/auth");
 
 const app = express();
@@ -16,10 +17,10 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      httpOnly: true,       // JavaScript in the browser cannot read the cookie
+      httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production", // needs HTTPS in production
-      maxAge: 1000 * 60 * 60 * 8, // 8 hours
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 1000 * 60 * 60 * 8,
     },
   })
 );
@@ -27,11 +28,10 @@ app.use(
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api", authRoutes);
 app.use("/api/me", studentRoutes);
+app.use("/api", facultyRoutes);
 
-// Role-gate demo: only admins get through.
 app.get("/api/admin/ping", requireRole("admin"), (req, res) => res.json({ ok: true }));
 
-// 404 + error handler (never leak stack traces to the client)
 app.use((req, res) => res.status(404).json({ error: "Not found" }));
 app.use((err, req, res, next) => {
   console.error(err);
