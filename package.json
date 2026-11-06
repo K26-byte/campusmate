@@ -1,0 +1,39 @@
+{
+  "name": "campusmate",
+  "version": "1.0.0",
+  "description": "Clg mini project",
+  "main": "indexsrc/server.js",
+  "scripts": {
+     "dev": "nodemon src/server.js",
+     "start": "node src/server.js",
+     "test": "jest"
+   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/K26-byte/campusmate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/K26-byte/campusmate/issues"
+  },
+  "homepage": "https://github.com/K26-byte/campusmate#readme",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcrypt": "^6.0.0",
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.1"
+  }
+}

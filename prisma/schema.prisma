@@ -1,0 +1,161 @@
+// CampusMate schema (Prisma 6 + SQLite)
+// "role" and "kind" are plain strings; validate them with zod in the API:
+//   role: student | faculty | admin
+//   kind: class | exam | deadline | event
+// A NULL target on Announcement means "everyone" for that dimension.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String
+  rollNo       String?  @unique
+  department   String?
+  year         Int?
+  section      String?
+  createdAt    DateTime @default(now())
+
+  coursesTaught Course[]           @relation("Faculty")
+  enrollments   Enrollment[]
+  tasks         Task[]
+  announcements Announcement[]
+  reads         AnnouncementRead[]
+  attendance    AttendanceRecord[]
+  marks         Mark[]
+}
+
+model Course {
+  id         Int     @id @default(autoincrement())
+  code       String  @unique
+  name       String
+  department String?
+  year       Int?
+  facultyId  Int?
+  faculty    User?   @relation("Faculty", fields: [facultyId], references: [id])
+
+  enrollments   Enrollment[]
+  events        TimetableEvent[]
+  announcements Announcement[]
+  attendance    AttendanceRecord[]
+  assessments   Assessment[]
+}
+
+model Enrollment {
+  id        Int    @id @default(autoincrement())
+  studentId Int
+  courseId  Int
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+}
+
+// Concrete occurrences. A weekly class is expanded into dated rows on import.
+// courseId NULL = campus-wide event.
+model TimetableEvent {
+  id       Int       @id @default(autoincrement())
+  kind     String
+  title    String
+  courseId Int?
+  course   Course?   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  startsAt DateTime
+  endsAt   DateTime?
+  location String?
+
+  @@index([startsAt])
+}
+
+model Task {
+  id     Int       @id @default(autoincrement())
+  userId Int
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title  String
+  dueAt  DateTime?
+  done   Boolean   @default(false)
+
+  @@index([userId])
+}
+
+model Announcement {
+  id               Int      @id @default(autoincrement())
+  authorId         Int
+  author           User     @relation(fields: [authorId], references: [id])
+  title            String
+  body             String
+  createdAt        DateTime @default(now())
+  targetDepartment String?
+  targetYear       Int?
+  targetSection    String?
+  targetCourseId   Int?
+  targetCourse     Course?  @relation(fields: [targetCourseId], references: [id])
+
+  reads AnnouncementRead[]
+
+  @@index([createdAt])
+}
+
+model AnnouncementRead {
+  id             Int          @id @default(autoincrement())
+  userId         Int
+  announcementId Int
+  readAt         DateTime     @default(now())
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement   Announcement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, announcementId])
+}
+
+// One row per student per class session.
+model AttendanceRecord {
+  id        Int      @id @default(autoincrement())
+  studentId Int
+  courseId  Int
+  onDate    DateTime
+  present   Boolean
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId, onDate])
+  @@index([studentId, courseId])
+}
+
+model Assessment {
+  id       Int       @id @default(autoincrement())
+  courseId Int
+  course   Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  name     String
+  maxMarks Float
+  heldOn   DateTime?
+
+  marks Mark[]
+}
+
+model Mark {
+  id           Int        @id @default(autoincrement())
+  assessmentId Int
+  studentId    Int
+  obtained     Float
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assessmentId, studentId])
+  @@index([studentId])
+}
+
+model AuditLog {
+  id      Int      @id @default(autoincrement())
+  at      DateTime @default(now())
+  actorId Int?
+  action  String
+  detail  String?
+}
