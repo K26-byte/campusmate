@@ -173,9 +173,9 @@ tests/              Jest + Supertest tests
 
 | Role | Name | Student ID |
 |---|---|---|
-| Kshaunish Jantwal: Backend, database, security | | |
-| Lahari Venugopal: Frontend, interaction design | | |
-| Kundam Varshitha: Academic data, analysis | | |
-| Kushal Sinha: Admin data, QA, delivery | | |
+| Backend, database, security | Kshaunish Jantwal | J-25 |
+| Frontend, interaction design | Lahari Venugopal | J-28 |
+| Academic data, analysis | Kundam Varshitha | J-26 |
+| Admin data, QA, delivery | Kushal Sinha | J-27 |
 
 Faculty guide: Dr Prabhat Gautam  Department: Basic Science  Year: 2026-27
