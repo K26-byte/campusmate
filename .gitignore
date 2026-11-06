@@ -2,5 +2,7 @@ node_modules/
 .env
 *.db
 *.db-journal
+jar.txt
+cookies*.txt
 
 /generated/prisma
