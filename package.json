@@ -2,12 +2,13 @@
   "name": "campusmate",
   "version": "1.0.0",
   "description": "Clg mini project",
-  "main": "indexsrc/server.js",
+  "main": "src/server.js",
   "scripts": {
-     "dev": "nodemon src/server.js",
-     "start": "node src/server.js",
-     "test": "jest"
-   },
+  "dev": "nodemon src/server.js",
+  "start": "node src/server.js",
+  "reset": "prisma migrate reset --force --skip-seed && node prisma/seed.js",
+  "test": "jest --runInBand"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/K26-byte/campusmate.git"
@@ -23,6 +24,7 @@
     "@prisma/client": "^6.19.3",
     "bcrypt": "^6.0.0",
     "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.9",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.3",
     "express-session": "^1.19.0",
