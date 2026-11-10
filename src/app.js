@@ -4,6 +4,7 @@ const session = require("express-session");
 
 const authRoutes = require("./routes/auth");
 const studentRoutes = require("./routes/student");
+const resultsRoutes = require("./routes/results");
 const facultyRoutes = require("./routes/faculty");
 const { requireRole } = require("./middleware/auth");
 
@@ -28,6 +29,7 @@ app.use(
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api", authRoutes);
 app.use("/api/me", studentRoutes);
+app.use("/api/me", resultsRoutes);
 app.use("/api", facultyRoutes);
 
 app.get("/api/admin/ping", requireRole("admin"), (req, res) => res.json({ ok: true }));
