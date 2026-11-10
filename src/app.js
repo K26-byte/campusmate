@@ -6,6 +6,7 @@ const authRoutes = require("./routes/auth");
 const studentRoutes = require("./routes/student");
 const resultsRoutes = require("./routes/results");
 const facultyRoutes = require("./routes/faculty");
+const importRoutes = require("./routes/import");
 const { requireRole } = require("./middleware/auth");
 
 const app = express();
@@ -49,6 +50,7 @@ app.use("/api", authRoutes);
 app.use("/api/me", studentRoutes);
 app.use("/api/me", resultsRoutes);
 app.use("/api", facultyRoutes);
+app.use("/api", importRoutes);
 
 app.get("/api/admin/ping", requireRole("admin"), (req, res) => res.json({ ok: true }));
 

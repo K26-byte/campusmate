@@ -1,0 +1,4 @@
+courseCode,kind,title,startsAt,endsAt,location,repeatWeeks
+CS201,class,DBMS Lecture,2026-11-16T10:00,2026-11-16T11:00,Room 101,3
+PHY101,exam,Physics Internal 2,2026-11-25T09:30,2026-11-25T11:00,Hall A,0
+CS201,deadline,DBMS assignment due,2026-11-20T17:00,,,0
