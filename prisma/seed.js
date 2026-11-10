@@ -62,13 +62,18 @@ async function main() {
             startsAt: new Date(Date.now() + 5 * 86400000) },
   });
 
-  const internal1 = await prisma.assessment.create({
-    data: { courseId: physics.id, name: "Internal 1", maxMarks: 30 },
-  });
+  // Physics (max 30): Asha 24 -> 27, Ravi 18 -> 15.   DBMS (max 50): Asha 19, Ravi 40.
+  const phy1 = await prisma.assessment.create({ data: { courseId: physics.id, name: "Internal 1", maxMarks: 30 } });
+  const phy2 = await prisma.assessment.create({ data: { courseId: physics.id, name: "Internal 2", maxMarks: 30 } });
+  const dbms1 = await prisma.assessment.create({ data: { courseId: dbms.id, name: "Internal 1", maxMarks: 50 } });
   await prisma.mark.createMany({
     data: [
-      { assessmentId: internal1.id, studentId: asha.id, obtained: 24 },
-      { assessmentId: internal1.id, studentId: ravi.id, obtained: 18 },
+      { assessmentId: phy1.id, studentId: asha.id, obtained: 24 },
+      { assessmentId: phy1.id, studentId: ravi.id, obtained: 18 },
+      { assessmentId: phy2.id, studentId: asha.id, obtained: 27 },
+      { assessmentId: phy2.id, studentId: ravi.id, obtained: 15 },
+      { assessmentId: dbms1.id, studentId: asha.id, obtained: 19 },
+      { assessmentId: dbms1.id, studentId: ravi.id, obtained: 40 },
     ],
   });
 
