@@ -1,4 +1,4 @@
-# CampusMate: CSV import guide (for Person 4, and anyone loading data)
+# CampusMate: CSV import guide (for Kushal, and anyone loading data)
 
 Who can import: **faculty** (only for courses they teach) and **admin** (any course).
 All data in this project is fictional.
@@ -59,7 +59,7 @@ Events that already exist (same course, title and start time) are **skipped**, s
 - Every successful import is written to the audit log.
 
 ## How to import
-These endpoints are for the faculty/admin pages. Person 2 builds the upload form
+These endpoints are for the faculty/admin pages. Frontend builds the upload form
 (`<input type="file">` in a `FormData` with the field name **`file`**, then `fetch("/api/import/attendance", { method: "POST", body: formData })`).
 
 | Method | Path | What |
