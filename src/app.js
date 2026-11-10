@@ -10,7 +10,21 @@ const { requireRole } = require("./middleware/auth");
 
 const app = express();
 
-app.use(helmet());
+// Security headers. The CSP allows scripts and styles from our own server and the
+// jsDelivr CDN (Bootstrap, FullCalendar, Chart.js). Inline <script> blocks and inline
+// onclick="" handlers are blocked on purpose: keep JavaScript in .js files.
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        "script-src": ["'self'", "https://cdn.jsdelivr.net"],
+        "style-src": ["'self'", "https://cdn.jsdelivr.net", "'unsafe-inline'"],
+        "font-src": ["'self'", "https://cdn.jsdelivr.net", "data:"],
+        "img-src": ["'self'", "data:"],
+      },
+    },
+  })
+);
 app.use(express.json());
 app.use(
   session({
@@ -25,6 +39,10 @@ app.use(
     },
   })
 );
+
+// Frontend files live in /public (served at the site root, same origin as the API,
+// so the login cookie works with plain fetch() and no CORS setup).
+app.use(express.static(require("path").join(__dirname, "..", "public")));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api", authRoutes);
