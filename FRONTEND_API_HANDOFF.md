@@ -1,4 +1,4 @@
-# CampusMate: API handoff for Person 2 (Frontend)
+# CampusMate: API handoff for Frontend
 
 Everything the backend offers today, with real example responses. All data is fictional.
 
