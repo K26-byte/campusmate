@@ -181,5 +181,5 @@ the JSON appear. If you get `{"error":"Please log in"}`, you are not logged in.
 ## 9. Rules for everyone
 
 - Use fictional data in screenshots and demos.
-- Ask Person 1 before relying on a field that is not in this document. Names here are what the code returns today.
+- Ask me(Backend) before relying on a field that is not in this document. Names here are what the code returns today.
 - Do not store anything about the user in `localStorage` except UI preferences. The server session is the source of truth.
