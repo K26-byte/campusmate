@@ -6,3 +6,4 @@ jar.txt
 cookies*.txt
 
 /generated/prisma
+backups/
