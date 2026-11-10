@@ -104,7 +104,7 @@ user to the login page) or **403** (wrong role). Handle both in one shared `fetc
   ]
 }
 ```
-- **Chart (Person 3's):** x axis = `assessments[].name`, two series = `percent` (the student) and
+- **Chart (Varshitha's):** x axis = `assessments[].name`, two series = `percent` (the student) and
   `classAveragePercent` (the class).
 - `classAveragePercent` can be `null` (too few marks in the class): leave that point out.
 - `overallPercent` is `null` and `assessments` is empty if the course has no marks yet: show an empty state.
@@ -162,7 +162,7 @@ Invalid input gives 400 with `error` and `details`.
 ## 6. Not built yet
 
 CSV import, faculty marks and attendance entry, and the timetable admin screens. Mock these screens for now;
-Person 1 will announce when the endpoints exist.
+I(Backend) will announce when the endpoints exist.
 
 ## 7. Suggested pages
 
