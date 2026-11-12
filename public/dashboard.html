@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusMate Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/dashboard.html">CampusMate</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="/dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/results.html">Results</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="/announcements.html">Announcements
+              <span id="unreadBadge" class="badge bg-danger d-none"></span>
+            </a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/calendar.html">Calendar</a></li>
+        </ul>
+        <span id="userName" class="navbar-text me-3"></span>
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-4">
+    <h4 class="mb-3">My attendance</h4>
+    <div id="message" class="alert alert-danger d-none"></div>
+    <div id="cards" class="row g-3"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
