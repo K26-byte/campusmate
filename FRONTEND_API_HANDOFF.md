@@ -1,4 +1,4 @@
-# CampusMate: API handoff for Frontend
+# CampusMate: API handoff for Lahari (Frontend)
 
 Everything the backend offers today, with real example responses. All data is fictional.
 
@@ -162,7 +162,7 @@ Invalid input gives 400 with `error` and `details`.
 ## 6. Not built yet
 
 CSV import, faculty marks and attendance entry, and the timetable admin screens. Mock these screens for now;
-I(Backend) will announce when the endpoints exist.
+Kshaunish will announce when the endpoints exist.
 
 ## 7. Suggested pages
 
@@ -181,5 +181,5 @@ the JSON appear. If you get `{"error":"Please log in"}`, you are not logged in.
 ## 9. Rules for everyone
 
 - Use fictional data in screenshots and demos.
-- Ask me(Backend) before relying on a field that is not in this document. Names here are what the code returns today.
+- Ask Kshaunish before relying on a field that is not in this document. Names here are what the code returns today.
 - Do not store anything about the user in `localStorage` except UI preferences. The server session is the source of truth.

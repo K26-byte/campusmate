@@ -59,7 +59,7 @@ Events that already exist (same course, title and start time) are **skipped**, s
 - Every successful import is written to the audit log.
 
 ## How to import
-These endpoints are for the faculty/admin pages. Frontend builds the upload form
+These endpoints are for the faculty/admin pages. Lahari builds the upload form
 (`<input type="file">` in a `FormData` with the field name **`file`**, then `fetch("/api/import/attendance", { method: "POST", body: formData })`).
 
 | Method | Path | What |
