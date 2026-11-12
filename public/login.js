@@ -18,16 +18,19 @@ form.addEventListener("submit", async function (event) {
     const data = await response.json();
 
     if (!response.ok) {
-      errorBox.textContent = data.error || "Login failed";
+      if (response.status === 429) {
+        errorBox.textContent = "Too many attempts. Please wait and try again.";
+      } else {
+        errorBox.textContent = data.error || "Login failed";
+      }
       errorBox.classList.remove("d-none");
       return;
     }
 
-    // Placeholder: will be fixed after we read the handoff file
-    if (data.role === "faculty") {
-      window.location.href = "/faculty.html";
-    } else {
+    if (data.role === "student") {
       window.location.href = "/dashboard.html";
+    } else {
+      window.location.href = "/faculty.html";
     }
   } catch (err) {
     errorBox.textContent = "Could not reach the server";
