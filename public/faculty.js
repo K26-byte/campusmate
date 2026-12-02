@@ -28,13 +28,17 @@ async function api(path, options) {
   return data;
 }
 
-// Students should not be on this page.
+// Students should not be on this page. Also shows Admin or Faculty in the top bar.
 async function checkRole() {
   try {
     const me = await api('/api/me');
     if (me.role === 'student') {
       window.location.href = '/dashboard.html';
+      return;
     }
+    const label = me.role === 'admin' ? 'Admin' : 'Faculty';
+    document.getElementById('brandTitle').textContent = 'CampusMate - ' + label;
+    document.title = 'Post announcement - ' + label;
   } catch (err) {
     // api() already handled the login redirect
   }
