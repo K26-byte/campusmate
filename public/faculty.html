@@ -9,7 +9,7 @@
 <body class="bg-light">
   <nav class="navbar navbar-dark bg-dark">
     <div class="container">
-      <span class="navbar-brand">CampusMate - Faculty</span>
+      <span class="navbar-brand" id="brandTitle">CampusMate</span>
       <button class="btn btn-outline-light btn-sm" id="logoutBtn" type="button">Log out</button>
     </div>
   </nav>
@@ -46,8 +46,12 @@
               <input class="form-control" id="section" placeholder="e.g. A">
             </div>
             <div class="col-6">
-              <label class="form-label" for="courseId">Course ID</label>
-              <input class="form-control" id="courseId" type="number" min="1" placeholder="e.g. 1">
+              <label class="form-label" for="courseId">Course</label>
+              <select class="form-select" id="courseId">
+                <option value="">Everyone (no course)</option>
+                <option value="1">PHY101 - Physics</option>
+                <option value="2">CS201 - DBMS</option>
+              </select>
             </div>
           </div>
 
