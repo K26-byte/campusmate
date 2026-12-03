@@ -43,6 +43,7 @@ app.use(
 
 // Frontend files live in /public (served at the site root, same origin as the API,
 // so the login cookie works with plain fetch() and no CORS setup).
+app.get("/", (req, res) => res.redirect("/login.html"));
 app.use(express.static(require("path").join(__dirname, "..", "public")));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
