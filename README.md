@@ -203,6 +203,7 @@ tests/              Jest + Supertest tests
 
 ## Known limitations
 
+- Attendance recovery ("attend the next N classes") assumes enough classes remain in  the semester.
 - Sessions are kept in server memory, so everyone is logged out when the server
   restarts. This is acceptable for the demo.
 - Timetable times in CSV files are read in the server's local time.
